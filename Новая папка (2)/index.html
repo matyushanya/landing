@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зоомагазин «Лапки»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container headerinner">
+            <a href="#home" class="logo"><img src="lapka.png" width="25"> Лапки</a>
+            <nav class="nav">
+                <a href="#home">Главная</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#contacts">Заказать звонок</a>
+            </nav>
+            <button class="cartbtn" onclick="togglecart()">
+                Корзина: <span id="cartcount">0</span>
+            </button>
+        </div>
+    </header>
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Всё для счастья ваших питомцев</h1>
+                <p>Качественные корма, уютные лежанки и прочные аксессуары с доставкой на дом</p>
+                <a href="#catalog" class="btn">Перейти в каталог</a>
+            </div>
+        </section>
+        <section id="catalog" class="catalog">
+            <div class="container">
+                <h2>Популярные товары</h2>
+                <div class="filterbuttons">
+                    <button class="filterbtn" onclick="filterproducts('all')">Все</button>
+                    <button class="filterbtn" onclick="filterproducts('dog')">Для собак</button>
+                    <button class="filterbtn" onclick="filterproducts('cat')">Для кошек</button>
+                </div>
+                <div class="productsgrid">
+                    <article class="productcard dog">
+                        <img src="food.png" alt="Сухой корм Премиум" class="productimg">
+                        <h3>Сухой корм Премиум</h3>
+                        <p class="productdesc">Сбалансированный рацион с индейкой, 2 кг</p>
+                        <p class="productprice">1 200 руб.</p>
+                        <button class="btn" onclick="addtocart('Сухой корм Премиум', 1200)">В корзину</button>
+                    </article>
+                    <article class="productcard cat">
+                        <img src="toy.jpg" alt="Игрушка-мышка" class="productimg">
+                        <h3>Игрушка-мышка</h3>
+                        <p class="productdesc">Мягкая игрушка с кошачьей мятой внутри</p>
+                        <p class="productprice">350 руб.</p>
+                        <button class="btn" onclick="addtocart('Игрушка-мышка', 350)">В корзину</button>
+                    </article>
+                    <article class="productcard cat dog">
+                        <img src="bed.jpg" alt="Мягкая лежанка" class="productimg">
+                        <h3>Мягкая лежанка</h3>
+                        <p class="productdesc">Уютное спальное место со съемным чехлом</p>
+                        <p class="productprice">2 400 руб.</p>
+                        <button class="btn" onclick="addtocart('Мягкая лежанка', 2400)">В корзину</button>
+                    </article>
+                    <article class="productcard dog">
+                        <img src="leash.jpg" alt="Нейлоновый поводок" class="productimg">
+                        <h3>Нейлоновый поводок</h3>
+                        <p class="productdesc">Прочный поводок длиной 3 метра со светоотражателем</p>
+                        <p class="productprice">890 руб.</p>
+                        <button class="btn" onclick="addtocart('Нейлоновый поводок', 890)">В корзину</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="contacts" class="contacts">
+            <div class="container">
+                <h2>Заказать обратный звонок</h2>
+                <form id="callbackform" class="contactform" onsubmit="sendform(event)">
+                    <input type="text" id="username" placeholder="Ваше имя" required>
+                    <input type="tel" id="userphone" placeholder="Ваш телефон" required>
+                    <button type="submit" class="btn">Заказать звонок</button>
+                </form>
+                <p id="formsuccess" class="successmsg">Заявка принята! Мы скоро позвоним.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Зоомагазин «Лапки». Учебный проект.</p>
+        </div>
+    </footer>
+    <div id="toast" class="toast">Товар добавлен в корзину!</div>
+    <div id="cartmodal" class="modal">
+        <div class="modalcontent">
+            <h3>Ваша корзина</h3>
+            <div id="cartitems">Корзина пуста</div>
+            <p class="modaltotal">Итого: <b><span id="carttotal">0</span> руб.</b></p>
+            <div class="modalactions">
+                <button class="btn" onclick="clearcart()">Очистить</button>
+                <button class="btn btnsecondary" onclick="togglecart()">Закрыть</button>
+            </div>
+        </div>
+    </div>               
+    <script src="index.js"></script>
+</body>
+</html>
